@@ -1,0 +1,73 @@
+# Personal Digital CV — Avicenna Harriz Pramana
+
+Website **Personal Digital CV** modern bergaya editorial & bento (*Light Crimson*) yang dibuat untuk tugas mata kuliah **Manajemen Jaringan Telekomunikasi** menggunakan metode **Vibe Coding (AI-Assisted Development)** dengan **Google Antigravity**.
+
+> *"Don't just create a CV. Build your digital identity!"*
+
+---
+
+## Deskripsi Proyek
+
+Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang (**IPK 3,55 / 4,00**) yang berfokus pada jaringan komputer, *routing & switching*, komunikasi data, serta infrastruktur telekomunikasi.
+
+### Bagian Konten Wajib
+1. **Personal Profile** — Hero bergaya editorial dengan bingkai *arch* Merah Crimson, ringkasan profil, tombol simpan PDF, dan slot foto profil (`assets/profile.jpg`).
+2. **About Me** — Pernyataan profil, ringkasan minat & tujuan karier, serta bento grid statistik (IPK `3,55`, `2+` modul CCNA, mahasiswa aktif `2023+`).
+3. **Projects** — Kartu showcase bernomor (`01`–`04`) untuk proyek praktikum jaringan, telekomunikasi, dan web lengkap dengan filter kategori dan modal detail.
+4. **Skills** — Bento grid berlatar *Deep Crimson* menampilkan *Hard Skills* (Computer Networking, Topology & Monitoring, Telecom & Office Tools, Practical Lab Stack) dan *Soft Skills*.
+5. **Education & Experience** — Perbandingan 2 kolom untuk riwayat pendidikan (Politeknik Negeri Semarang & SMK Telekomunikasi Tunas Harapan) serta pengalaman organisasi (ORMADA IMAKA & UKM Sports Karate).
+6. **Quick Overview (FAQ Accordion)** — Ringkasan tanya jawab interaktif mengenai latar belakang teknis, sertifikasi, dan kesiapan magang.
+7. **Certificates** — Grid 3 kartu sertifikat & fondasi pembelajaran (Cisco CCNA ITN, CCNA SRWE, dan Praktikum Lab Polines).
+8. **Contact & Footer** — Informasi kontak profesional aman untuk publik (`avicennabramana@gmail.com`), tombol salin email, form pesan cepat, dan footer 4 tile navigasi.
+
+### Fitur Interaktif & Tipografi
+- **Tipografi Inter Display & Inter** — Mengadopsi hierarki tipografi modern (*tight tracking* pada heading display dan OpenType features).
+- **Animasi Tombol & Scroll Reveal** — Efek geser teks vertikal pada tombol CTA, animasi penghitung angka saat di-scroll, serta FAQ akordeon.
+- **Filter Kategori Projects & Detail Modal** — Menyaring proyek dan menampilkan rincian teknis maupun cakupan sertifikasi CCNA.
+- **Kalkulator Subnetting IPv4** — Menghitung Network Address, Broadcast, Subnet Mask, dan rentang host valid secara langsung.
+- **Simpan / Cetak PDF** — Mendukung `@media print` untuk hasil cetak CV yang bersih.
+
+---
+
+## Teknologi yang Digunakan
+
+- **HTML5** — Struktur semantik, atribut aksesibilitas (ARIA), dan metadata SEO dasar.
+- **CSS3** — CSS Grid Bento, Flexbox, Custom Properties, transisi halus, dan `@media print`.
+- **JavaScript (Vanilla ES6+)** — IntersectionObserver, animasi counter, FAQ akordeon, bitwise IPv4 subnetting, manajemen modal, dan Web Clipboard API.
+- **Font** — `Inter Display` & `Inter` (rsms.me & Google Fonts).
+- **Platform AI Coding** — Google Antigravity.
+- **Hosting & Version Control** — GitHub (Public) & Vercel.
+
+---
+
+## Struktur Folder
+
+```text
+personal-digital-cv/
+├── assets/
+│   └── profile.jpg        # (Opsional) Letakkan foto profil formal Anda di sini
+├── css/
+│   └── style.css          # Styling editorial & bento crimson, tipografi Inter Display
+├── js/
+│   └── main.js            # Interaktivitas filter, akordeon FAQ, counter, modal, & subnet tool
+├── index.html             # Halaman utama Personal Digital CV
+└── README.md              # Dokumentasi proyek
+```
+
+---
+
+## Panduan Singkat Deploy ke GitHub & Vercel
+
+1. **Upload ke GitHub (Public):**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial Personal Digital CV"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/personal-digital-cv.git
+   git push -u origin main
+   ```
+2. **Deploy ke Vercel:**
+   - Buka [vercel.com](https://vercel.com) dan login dengan akun GitHub.
+   - Pilih **Add New → Project**, lalu import repository `personal-digital-cv`.
+   - Klik **Deploy** hingga mendapatkan URL `.vercel.app`.

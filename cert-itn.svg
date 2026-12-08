@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg-itn" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#6b1019" />
+      <stop offset="55%" stop-color="#220509" />
+      <stop offset="100%" stop-color="#0a0305" />
+    </radialGradient>
+    <radialGradient id="orb-pearl" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#e5e7eb" />
+      <stop offset="100%" stop-color="#9ca3af" />
+    </radialGradient>
+    <radialGradient id="orb-crimson" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fca5a5" />
+      <stop offset="40%" stop-color="#ef4444" />
+      <stop offset="100%" stop-color="#7f1d1d" />
+    </radialGradient>
+    <radialGradient id="orb-dark" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#52525b" />
+      <stop offset="55%" stop-color="#18181b" />
+      <stop offset="100%" stop-color="#09090b" />
+    </radialGradient>
+    <filter id="glow-red" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.55" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg-itn)" />
+
+  <!-- Subtle floor perspective grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="330" x2="800" y2="330" />
+    <line x1="0" y1="375" x2="800" y2="375" />
+    <line x1="180" y1="280" x2="40" y2="450" />
+    <line x1="400" y1="280" x2="400" y2="450" />
+    <line x1="620" y1="280" x2="760" y2="450" />
+  </g>
+
+  <!-- Glowing optical fiber paths -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow-red)">
+    <path d="M 190 250 C 270 185, 320 190, 400 220" stroke="#ef4444" stroke-width="4" />
+    <path d="M 400 220 C 480 250, 540 165, 615 190" stroke="#f87171" stroke-width="4" />
+    <path d="M 400 220 C 430 140, 470 115, 535 120" stroke="#fecaca" stroke-width="2.5" />
+    <path d="M 275 130 C 330 155, 370 180, 400 220" stroke="#dc2626" stroke-width="3" />
+    <path d="M 190 250 C 260 305, 360 315, 485 295" stroke="#991b1b" stroke-width="2.5" />
+    <path d="M 485 295 C 550 280, 585 245, 615 190" stroke="#ef4444" stroke-width="3" />
+  </g>
+
+  <!-- Data packet light pulses -->
+  <g fill="#ffffff" filter="url(#glow-red)">
+    <circle cx="295" cy="204" r="4" />
+    <circle cx="515" cy="202" r="4.5" />
+    <circle cx="465" cy="142" r="3" />
+  </g>
+
+  <!-- 3D Network Spheres -->
+  <circle cx="275" cy="130" r="24" fill="url(#orb-dark)" filter="url(#soft-shadow)" />
+  <circle cx="535" cy="120" r="20" fill="url(#orb-pearl)" filter="url(#soft-shadow)" />
+  <circle cx="190" cy="250" r="34" fill="url(#orb-pearl)" filter="url(#soft-shadow)" />
+  <circle cx="485" cy="295" r="26" fill="url(#orb-dark)" filter="url(#soft-shadow)" />
+  <circle cx="615" cy="190" r="32" fill="url(#orb-pearl)" filter="url(#soft-shadow)" />
+
+  <!-- Central Core Crimson Node -->
+  <circle cx="400" cy="220" r="56" fill="#dc2626" opacity="0.22" filter="url(#glow-red)" />
+  <circle cx="400" cy="220" r="44" fill="url(#orb-crimson)" filter="url(#soft-shadow)" />
+</svg>
