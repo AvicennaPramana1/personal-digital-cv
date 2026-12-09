@@ -81,13 +81,19 @@
     <!-- 1. PERSONAL PROFILE (HERO) -->
     <section id="profile" class="hero-section">
       <div class="container hero-stage">
-        <div class="hero-watermark" aria-hidden="true">NETWORK</div>
+        <div class="hero-watermark" id="hero-watermark" aria-hidden="true">
+          <span class="hero-watermark-inner">NETWORK</span>
+        </div>
 
         <div class="hero-arch-wrap">
-          <span class="float-chip float-chip-left" aria-hidden="true">Routing &amp; Switching</span>
-          <span class="float-chip float-chip-right" aria-hidden="true">TCP/IP &amp; VLAN</span>
+          <span class="float-chip float-chip-left" aria-hidden="true">
+            <span class="float-chip-bob">Routing &amp; Switching</span>
+          </span>
+          <span class="float-chip float-chip-right" aria-hidden="true">
+            <span class="float-chip-bob bob-alt">TCP/IP &amp; VLAN</span>
+          </span>
 
-          <div class="hero-arch">
+          <div class="hero-arch hero-pop-portrait" id="hero-arch">
             <img
               src="assets/profile-hero.png"
               alt="Foto Profil Avicenna Harriz Pramana"
@@ -97,26 +103,26 @@
             <div class="arch-fade" aria-hidden="true"></div>
           </div>
 
-          <div class="hero-stat-stack">
-            <div class="hero-stat-card">
+          <div class="hero-stat-stack" id="hero-stat-stack">
+            <div class="hero-stat-card hero-pop-stat-1">
               <span class="hero-stat-label">Current GPA<br />Polines D4</span>
-              <strong class="hero-stat-num">3,55</strong>
+              <strong class="hero-stat-num" data-hero-decimal="3.55">3,55</strong>
             </div>
-            <div class="hero-stat-card hero-stat-ghost" aria-hidden="true">
+            <div class="hero-stat-card hero-stat-ghost hero-pop-stat-2" aria-hidden="true">
               <span class="hero-stat-label">Cisco Academy<br />Certifications</span>
-              <strong class="hero-stat-num">2+</strong>
+              <strong class="hero-stat-num" data-hero-int="2" data-hero-suffix="+">2+</strong>
             </div>
           </div>
         </div>
 
         <div class="hero-headline-row">
           <div class="hero-intro-block">
-            <p class="hero-greeting">Hey, I'm Avicenna Harriz Pramana</p>
-            <h1 class="hero-title">
+            <p class="hero-greeting hero-pop-line-1">Hey, I'm Avicenna Harriz Pramana</p>
+            <h1 class="hero-title hero-pop-line-2">
               Network, Telecom<br />&amp; Infrastructure
             </h1>
           </div>
-          <div class="hero-sub-actions">
+          <div class="hero-sub-actions hero-pop-line-3">
             <p class="hero-mini-desc">
               Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang dengan fokus pada konfigurasi perangkat jaringan, topologi, dan komunikasi data.
             </p>
@@ -179,7 +185,7 @@
           <div class="bento-cards-grid">
             <div class="bento-card reveal">
               <span class="bento-label">Current GPA<br />Politeknik Negeri Semarang</span>
-              <strong class="bento-metric">3,55</strong>
+              <strong class="bento-metric" data-decimal-target="3.55">3,55</strong>
             </div>
 
             <div class="bento-card reveal">
@@ -244,7 +250,10 @@
           <article class="showcase-card reveal" data-project-category="networking">
             <div class="showcase-top">
               <h3>Enterprise VLAN &amp; Inter-VLAN Routing</h3>
-              <span class="showcase-num">01</span>
+              <div class="showcase-top-right">
+                <span class="showcase-peek" aria-hidden="true">&#128064;</span>
+                <span class="showcase-num">01</span>
+              </div>
             </div>
             <div class="showcase-bottom">
               <div class="showcase-text">
@@ -274,7 +283,10 @@
           <article class="showcase-card reveal" data-project-category="networking">
             <div class="showcase-top">
               <h3>Network Performance &amp; Troubleshooting</h3>
-              <span class="showcase-num">02</span>
+              <div class="showcase-top-right">
+                <span class="showcase-peek" aria-hidden="true">&#128064;</span>
+                <span class="showcase-num">02</span>
+              </div>
             </div>
             <div class="showcase-bottom">
               <div class="showcase-text">
@@ -303,7 +315,10 @@
           <article class="showcase-card reveal" data-project-category="telecom">
             <div class="showcase-top">
               <h3>Digital Communication &amp; Transmission Lab</h3>
-              <span class="showcase-num">03</span>
+              <div class="showcase-top-right">
+                <span class="showcase-peek" aria-hidden="true">&#128064;</span>
+                <span class="showcase-num">03</span>
+              </div>
             </div>
             <div class="showcase-bottom">
               <div class="showcase-text">
@@ -331,7 +346,10 @@
           <article class="showcase-card reveal" data-project-category="web">
             <div class="showcase-top">
               <h3>Personal Digital CV &amp; IPv4 Subnet Lab</h3>
-              <span class="showcase-num">04</span>
+              <div class="showcase-top-right">
+                <span class="showcase-peek" aria-hidden="true">&#128064;</span>
+                <span class="showcase-num">04</span>
+              </div>
             </div>
             <div class="showcase-bottom">
               <div class="showcase-text">
@@ -376,17 +394,17 @@
 
         <div class="crimson-bento-shell">
           <div class="crimson-bento-grid">
-            <!-- Col 1 Row 1 -->
+            <!-- Col 1 Row 1: Floating Drifting Pills -->
             <article class="crimson-bento-card card-tint-crimson reveal">
               <h3>Computer Networking</h3>
               <p>Fondasi kuat dalam konfigurasi jaringan, protokol TCP/IP, routing &amp; switching, dan keamanan jaringan dasar.</p>
               <div class="floating-pill-cloud">
-                <span class="white-pill tilt-neg">Routing &amp; Switching</span>
-                <span class="white-pill tilt-pos">TCP/IP</span>
-                <span class="white-pill">IP &amp; Subnetting</span>
-                <span class="white-pill tilt-neg">VLAN</span>
-                <span class="white-pill tilt-pos">Network Security</span>
-                <span class="white-pill">Cisco IOS</span>
+                <span class="white-pill drift-1">Routing &amp; Switching</span>
+                <span class="white-pill drift-2">TCP/IP</span>
+                <span class="white-pill drift-3">IP &amp; Subnetting</span>
+                <span class="white-pill drift-4">VLAN</span>
+                <span class="white-pill drift-5">Network Security</span>
+                <span class="white-pill drift-6">Cisco IOS</span>
               </div>
             </article>
 
@@ -395,7 +413,10 @@
               <h3>Topology &amp; Monitoring</h3>
               <p>Merancang topologi jaringan, melakukan troubleshooting konektivitas, dan menganalisis performa via simulasi.</p>
               <div class="mini-lab-box" aria-hidden="true">
-                <div class="mini-lab-header">End-to-End Link Verification</div>
+                <div class="mini-lab-header">
+                  <span class="live-pulse-dot"></span>
+                  End-to-End Link Verification
+                </div>
                 <div class="mini-lab-metric">0% Packet Loss · Stable</div>
               </div>
             </article>
@@ -403,6 +424,7 @@
             <!-- Col 3 Spanning 2 Rows -->
             <article class="crimson-bento-card card-pure-white card-tall reveal">
               <div class="tall-visual" aria-hidden="true">
+                <div class="tall-glow-orb"></div>
                 <div class="tall-badge">Soft Skills &amp; Teamwork</div>
               </div>
               <div class="tall-tags">
@@ -421,35 +443,47 @@
               </a>
             </article>
 
-            <!-- Col 1 Row 2 -->
-            <article class="crimson-bento-card card-tint-crimson reveal">
+            <!-- Col 1 Row 2: Infinite Horizontal Marquee (Portfon Web Experience style) -->
+            <article class="crimson-bento-card card-tint-crimson card-marquee reveal">
               <h3>Telecom &amp; Office Tools</h3>
               <p>Mendukung pemahaman sistem transmisi end-to-end serta penyusunan dokumentasi teknis yang rapi.</p>
-              <div class="mini-three-cards">
-                <div>Comm Device<br />Design</div>
-                <div>Telecom<br />Electronics</div>
-                <div>Microsoft<br />Office</div>
+              <div class="skills-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                  <div class="marquee-tile">Comm Device<br />Design</div>
+                  <div class="marquee-tile">Telecom<br />Electronics</div>
+                  <div class="marquee-tile">Microsoft<br />Office</div>
+                  <div class="marquee-tile">Digital Comm<br />Systems</div>
+                  <div class="marquee-tile">Transmission<br />Tech</div>
+                  <div class="marquee-tile">Comm Device<br />Design</div>
+                  <div class="marquee-tile">Telecom<br />Electronics</div>
+                  <div class="marquee-tile">Microsoft<br />Office</div>
+                  <div class="marquee-tile">Digital Comm<br />Systems</div>
+                  <div class="marquee-tile">Transmission<br />Tech</div>
+                </div>
               </div>
             </article>
 
-            <!-- Col 2 Row 2 (Orbiting Tech Stack inspired by Portfon Development Card) -->
+            <!-- Col 2 Row 2: Continuously Orbiting Lab Stack (Portfon Development style) -->
             <article class="crimson-bento-card card-pure-white card-orbit reveal">
               <h3>Practical Lab Stack</h3>
               <p>Terbiasa bekerja dengan perangkat simulasi, utilitas jaringan, dan dokumentasi terstruktur.</p>
               <div class="orbit-stage" aria-hidden="true">
                 <div class="orbit-ring orbit-outer"></div>
                 <div class="orbit-ring orbit-inner"></div>
-                <span class="orbit-node on-1">IPv4</span>
-                <span class="orbit-node on-2">VLAN</span>
-                <span class="orbit-node on-3">OSPF</span>
-                <span class="orbit-node on-4">TCP</span>
-                <span class="orbit-node on-5">DNS</span>
+                <div class="orbit-wheel">
+                  <span class="orbit-arm arm-1"><span class="orbit-chip">IPv4</span></span>
+                  <span class="orbit-arm arm-2"><span class="orbit-chip chip-accent">VLAN</span></span>
+                  <span class="orbit-arm arm-3"><span class="orbit-chip">OSPF</span></span>
+                  <span class="orbit-arm arm-4"><span class="orbit-chip">TCP</span></span>
+                  <span class="orbit-arm arm-5"><span class="orbit-chip">DNS</span></span>
+                  <span class="orbit-arm arm-6"><span class="orbit-chip">IOS</span></span>
+                </div>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- Education & Experience 2-Column Comparison (Pricing-style Portfon Layout) -->
+        <!-- Education & Experience 2-Column Interactive Width/Theme Swap Comparison -->
         <div id="education" class="edu-exp-block">
           <div class="section-center-head light-head reveal">
             <span class="kicker-sparkle kicker-light">
@@ -461,9 +495,9 @@
             <h2 class="section-heading light-text">Academic Track &amp;<br />Campus Organizations</h2>
           </div>
 
-          <div id="experience" class="comparison-grid">
-            <!-- Left Translucent Dark Crimson Card: Experience & Vocational Foundation -->
-            <article class="comp-card comp-dark reveal">
+          <div id="experience" class="comparison-grid" data-comp-grid>
+            <!-- Left Card: Experience & Vocational Foundation -->
+            <article class="comp-card reveal" data-comp-card="left">
               <div class="comp-head-box">
                 <div class="comp-top-row">
                   <span class="comp-label">Organizational Experience &amp; SMK</span>
@@ -480,7 +514,7 @@
                 <li><strong>UKM Sports — Divisi Karate (Okt 2023 – Sept 2025):</strong> Mengikuti latihan rutin serta menjaga kedisiplinan dan konsistensi.</li>
                 <li><strong>SMK Telekomunikasi Tunas Harapan (2020 – 2023):</strong> Computer Network Engineering (TKJ), instalasi &amp; pengalamatan jaringan.</li>
               </ul>
-              <a href="#contact" class="pill-cta pill-cta-full pill-cta-darkglass">
+              <a href="#contact" class="pill-cta pill-cta-full comp-cta">
                 <span class="pill-cta-text">
                   <span class="cta-swap"><span>Get In Touch</span><span>Get In Touch</span></span>
                 </span>
@@ -488,12 +522,12 @@
               </a>
             </article>
 
-            <!-- Right Highlighted White Card: Polines D4 -->
-            <article class="comp-card comp-white reveal">
-              <div class="comp-head-box comp-head-light">
+            <!-- Right Default Active Card: Polines D4 -->
+            <article class="comp-card is-active reveal" data-comp-card="right">
+              <div class="comp-head-box">
                 <div class="comp-top-row">
                   <span class="comp-label">Higher Education · Polines</span>
-                  <span class="comp-sparkle accent" aria-hidden="true">&#10022;</span>
+                  <span class="comp-sparkle" aria-hidden="true">&#10022;</span>
                 </div>
                 <strong class="comp-big-val">IPK 3,55<span>/4,00</span></strong>
               </div>
@@ -507,7 +541,7 @@
                 <li>Analisis performa jaringan menggunakan tools simulasi dan monitoring.</li>
                 <li>Pemahaman sistem komunikasi digital, elektronika telekomunikasi, dan teknologi transmisi end-to-end.</li>
               </ul>
-              <a href="#projects" class="pill-cta pill-cta-full">
+              <a href="#projects" class="pill-cta pill-cta-full comp-cta">
                 <span class="pill-cta-text">
                   <span class="cta-swap"><span>Lihat Praktikum</span><span>Lihat Praktikum</span></span>
                 </span>
@@ -517,17 +551,23 @@
           </div>
         </div>
 
-        <!-- Spotlight Card (matching Client Feedback white 2-col card) -->
+        <!-- Spotlight Auto-Playing & Interactive Carousel (Portfon Client Feedback style) -->
         <div class="spotlight-block reveal">
-          <div class="spotlight-card">
+          <div class="spotlight-card" id="spotlight-carousel">
             <div class="spotlight-left">
-              <span class="spotlight-pill">Career Objective</span>
-              <blockquote class="spotlight-quote">
+              <span class="spotlight-pill" id="spotlight-pill">Career Objective</span>
+              <blockquote class="spotlight-quote" id="spotlight-quote">
                 &ldquo;Berkomitmen membangun keahlian teknis yang solid di bidang Network Engineering dan Telekomunikasi melalui praktik laboratorium, sertifikasi industri, serta kerja tim yang komunikatif dan adaptif.&rdquo;
               </blockquote>
-              <div class="spotlight-author">
-                <strong>Avicenna Harriz Pramana</strong>
-                <span>D4 Telecommunication Engineering · Polines</span>
+              <div class="spotlight-foot">
+                <div class="spotlight-author">
+                  <strong id="spotlight-title">Avicenna Harriz Pramana</strong>
+                  <span id="spotlight-sub">D4 Telecommunication Engineering · Polines</span>
+                </div>
+                <div class="spotlight-nav" aria-label="Navigasi slide profil">
+                  <button type="button" class="carousel-btn" id="spotlight-prev" aria-label="Slide sebelumnya">&larr;</button>
+                  <button type="button" class="carousel-btn" id="spotlight-next" aria-label="Slide berikutnya">&rarr;</button>
+                </div>
               </div>
             </div>
             <div class="spotlight-right">
@@ -547,7 +587,7 @@
       </div>
     </section>
 
-    <!-- 7. FAQ SECTION (Portfon 2-Column Split + Accordion) -->
+    <!-- 7. FAQ SECTION (Portfon 2-Column Split + Smooth Animated Accordion) -->
     <section id="faq" class="section faq-section">
       <div class="container">
         <div class="faq-grid">
@@ -571,12 +611,14 @@
             <article class="faq-item is-open reveal">
               <button type="button" class="faq-trigger" aria-expanded="true">
                 <span>Apa fokus keahlian utama saya di bidang jaringan?</span>
-                <span class="faq-icon" aria-hidden="true">−</span>
+                <span class="faq-icon" aria-hidden="true">&minus;</span>
               </button>
               <div class="faq-panel">
-                <p>
-                  Fokus utama saya meliputi routing &amp; switching, TCP/IP, pengalamatan IP dan subnetting, VLAN, dasar keamanan jaringan, perancangan topologi, serta troubleshooting konektivitas menggunakan tools simulasi dan monitoring.
-                </p>
+                <div class="faq-panel-inner">
+                  <p>
+                    Fokus utama saya meliputi routing &amp; switching, TCP/IP, pengalamatan IP dan subnetting, VLAN, dasar keamanan jaringan, perancangan topologi, serta troubleshooting konektivitas menggunakan tools simulasi dan monitoring.
+                  </p>
+                </div>
               </div>
             </article>
 
@@ -585,10 +627,12 @@
                 <span>Sertifikasi kompetensi apa yang sudah dimiliki?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
-              <div class="faq-panel" hidden>
-                <p>
-                  Saya telah menyelesaikan dua modul sertifikasi dari Cisco Networking Academy, yaitu <strong>CCNA: Introduction to Networks</strong> dan <strong>CCNA: Switching, Routing, and Wireless Essentials</strong>.
-                </p>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>
+                    Saya telah menyelesaikan dua modul sertifikasi dari Cisco Networking Academy, yaitu <strong>CCNA: Introduction to Networks</strong> dan <strong>CCNA: Switching, Routing, and Wireless Essentials</strong>.
+                  </p>
+                </div>
               </div>
             </article>
 
@@ -597,10 +641,12 @@
                 <span>Bagaimana latar belakang pendidikan &amp; organisasi saya?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
-              <div class="faq-panel" hidden>
-                <p>
-                  Saat ini menempuh D4 Teknik Telekomunikasi di Politeknik Negeri Semarang (IPK 3,55/4,00) setelah lulus dari SMK Telekomunikasi Tunas Harapan (TKJ), serta aktif di ORMADA IMAKA dan UKM Sports Karate.
-                </p>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>
+                    Saat ini menempuh D4 Teknik Telekomunikasi di Politeknik Negeri Semarang (IPK 3,55/4,00) setelah lulus dari SMK Telekomunikasi Tunas Harapan (TKJ), serta aktif di ORMADA IMAKA dan UKM Sports Karate.
+                  </p>
+                </div>
               </div>
             </article>
 
@@ -609,10 +655,12 @@
                 <span>Apakah saya terbuka untuk proyek kolaborasi atau magang?</span>
                 <span class="faq-icon" aria-hidden="true">+</span>
               </button>
-              <div class="faq-panel" hidden>
-                <p>
-                  Ya, saya sangat terbuka untuk kesempatan magang, proyek jaringan komputer, maupun kolaborasi teknis. Anda dapat menghubungi saya melalui email di bagian Contact di bawah.
-                </p>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>
+                    Ya, saya sangat terbuka untuk kesempatan magang, proyek jaringan komputer, maupun kolaborasi teknis. Anda dapat menghubungi saya melalui email di bagian Contact di bawah.
+                  </p>
+                </div>
               </div>
             </article>
           </div>
@@ -620,7 +668,7 @@
       </div>
     </section>
 
-    <!-- 8. CERTIFICATES (Portfon 3-Column Card Grid) -->
+    <!-- 8. CERTIFICATES (Portfon 3-Column Card Grid with Hover Overlay) -->
     <section id="certificates" class="section certificates-section">
       <div class="container">
         <div class="section-center-head reveal">
@@ -638,6 +686,9 @@
             <div class="article-cover">
               <img src="assets/cert-itn.svg" alt="Ilustrasi jaringan CCNA Introduction to Networks" />
               <span class="cover-badge">CISCO · ITN</span>
+              <div class="cover-hover-overlay" aria-hidden="true">
+                <span class="overlay-pill">View Details -&gt;</span>
+              </div>
             </div>
             <div class="article-foot">
               <h3>CCNA: Introduction to Networks</h3>
@@ -649,6 +700,9 @@
             <div class="article-cover">
               <img src="assets/cert-srwe.svg" alt="Ilustrasi switching dan routing CCNA SRWE" />
               <span class="cover-badge">CISCO · SRWE</span>
+              <div class="cover-hover-overlay" aria-hidden="true">
+                <span class="overlay-pill">View Details -&gt;</span>
+              </div>
             </div>
             <div class="article-foot">
               <h3>CCNA: Switching &amp; Routing</h3>
@@ -660,6 +714,9 @@
             <div class="article-cover">
               <img src="assets/cert-polines.jpg" alt="Ilustrasi praktikum telekomunikasi Polines D4" />
               <span class="cover-badge">POLINES · D4</span>
+              <div class="cover-hover-overlay" aria-hidden="true">
+                <span class="overlay-pill">View Details -&gt;</span>
+              </div>
             </div>
             <div class="article-foot">
               <h3>Telecom &amp; Lab Practicum</h3>
@@ -704,9 +761,8 @@
 
               <div class="contact-row">
                 <span class="contact-label">GitHub</span>
-                <!-- TODO: Ganti USERNAME dengan username GitHub Anda -->
                 <a href="https://github.com/AvicennaPramana1" target="_blank" rel="noopener noreferrer" class="contact-link">
-                  github.com/AvicennaPramana1 
+                  github.com/AvicennaPramana1
                 </a>
               </div>
 
@@ -749,7 +805,7 @@
   <!-- Portfon-Style Deep Crimson Footer with 4 Glass Nav Tiles -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
+      <div class="footer-top reveal">
         <h2>Ready To Start<br />Something Great?</h2>
         <a href="#contact" class="pill-cta pill-cta-white">
           <span class="pill-cta-text">
