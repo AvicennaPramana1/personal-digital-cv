@@ -702,49 +702,155 @@ button, input, textarea {
   gap: 1rem;
 }
 
-.bento-photo-card {
+/* Interactive Semarang Location & Live WIB Bento Card */
+.bento-location-card {
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: linear-gradient(160deg, #b91c1c, #7f1d1d);
+  background: radial-gradient(circle at 52% 48%, #881322 0%, #34080f 58%, #150307 100%);
   min-height: 340px;
+  padding: 1.35rem;
   box-shadow: var(--shadow-card);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
 }
 
-.bento-photo {
+.loc-map-bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
-  display: block;
-  transition: transform 550ms var(--ease-out-expo);
+  pointer-events: none;
+  transition: transform 650ms var(--ease-out-expo);
 }
 
-.bento-photo-card:hover .bento-photo {
-  transform: scale(1.03);
+.bento-location-card:hover .loc-map-bg {
+  transform: scale(1.05);
 }
 
-.bento-photo-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
-  flex-direction: column;
+.loc-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.loc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
   color: #ffffff;
-  text-align: center;
-  padding: 1.5rem;
 }
 
-.fallback-initials-dark {
-  font-size: 3.4rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
+.loc-clock {
+  background: rgba(15, 5, 8, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.26rem 0.68rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #fecaca;
 }
 
-.fallback-note {
-  font-size: 14px;
-  opacity: 0.9;
+.loc-pin-wrap {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  margin: auto 0;
+  width: 120px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+}
+
+.loc-pin-ring {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: radarRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.loc-pin-ring.ring-delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes radarRipple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+.loc-pin-core {
+  position: relative;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.9);
+}
+
+.loc-coord-pill {
+  position: absolute;
+  bottom: 2px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #121215;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.loc-bottom-info {
+  position: relative;
+  z-index: 2;
+}
+
+.loc-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fca5a5;
+  margin-bottom: 0.2rem;
+}
+
+.loc-city {
+  color: #ffffff;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.2rem;
+}
+
+.loc-campus {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+  margin: 0;
 }
 
 .bento-cards-grid {
@@ -1663,33 +1769,195 @@ button, input, textarea {
 }
 
 .spotlight-right {
+  position: relative;
   height: 320px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: linear-gradient(150deg, #b91c1c, #7f1d1d);
+  background: radial-gradient(circle at 35% 25%, #7f1d1d 0%, #2a070c 62%, #130306 100%);
 }
 
-.spotlight-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 24%;
-  display: block;
-}
-
-.spotlight-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
+.sp-visual {
+  position: absolute;
+  inset: 0;
+  padding: 1.3rem 1.4rem;
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   color: #ffffff;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.95);
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 380ms var(--spring);
 }
 
-.spotlight-fallback span {
-  font-size: 3rem;
+.sp-visual.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.sp-vis-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sp-vis-badge {
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(252, 165, 165, 0.35);
+  color: #fecaca;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.sp-vis-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sp-arch-svg {
+  width: 100%;
+  height: 175px;
+}
+
+.sp-vis-foot {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+}
+
+/* Slide 1: Cisco IOS Verification Mini-Terminal */
+.sp-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px 10px 0 0;
+}
+
+.sp-term-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sp-term-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.sp-term-dots span:first-child {
+  background: #ef4444;
+}
+
+.sp-term-title {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sp-term-body {
+  flex: 1;
+  background: rgba(8, 4, 6, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 0.9rem 1rem;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #f3f4f6;
+  white-space: pre-wrap;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.t-prompt {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.t-muted {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.t-ok {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.t-gap {
+  margin-top: 0.45rem;
+}
+
+.t-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #4ade80;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: termBlink 1s steps(2, start) infinite;
+}
+
+@keyframes termBlink {
+  to { visibility: hidden; }
+}
+
+/* Slide 2: Campus & Discipline Pillars */
+.sp-pillars-list {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+}
+
+.sp-pillar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+}
+
+.sp-pillar-tag {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
   font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.sp-pillar-row strong {
+  display: block;
+  font-size: 13.5px;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.sp-pillar-row small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.76);
 }
 
 /* FAQ 2-Column Split + Smooth Grid-Row Height Accordion */
@@ -1718,6 +1986,7 @@ button, input, textarea {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 500;
   letter-spacing: -0.04em;
+  line-height: 1.25;
   margin-bottom: 1.5rem;
 }
 
