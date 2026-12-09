@@ -215,6 +215,7 @@
 
   const spotlightCarousel = document.getElementById("spotlight-carousel");
   const spotlightLeft = spotlightCarousel?.querySelector(".spotlight-left");
+  const spVisuals = spotlightCarousel ? spotlightCarousel.querySelectorAll("[data-sp-visual]") : [];
   const spPill = document.getElementById("spotlight-pill");
   const spQuote = document.getElementById("spotlight-quote");
   const spTitle = document.getElementById("spotlight-title");
@@ -226,6 +227,9 @@
     if (!spotlightLeft || !spPill || !spQuote || !spTitle || !spSub) return;
     spIndex = (nextIdx + spotlightSlides.length) % spotlightSlides.length;
     spotlightLeft.classList.add("is-switching");
+    spVisuals.forEach((vis) => {
+      vis.classList.toggle("is-active", Number(vis.getAttribute("data-sp-visual")) === spIndex);
+    });
     setTimeout(() => {
       const s = spotlightSlides[spIndex];
       spPill.textContent = s.pill;
@@ -234,6 +238,23 @@
       spSub.textContent = s.sub;
       spotlightLeft.classList.remove("is-switching");
     }, 220);
+  }
+
+  // ---------- Live WIB Clock on Semarang Location Bento Card ----------
+  const wibClockEl = document.getElementById("live-wib-clock");
+  if (wibClockEl) {
+    const wibFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    });
+    const updateClock = () => {
+      wibClockEl.textContent = `${wibFmt.format(new Date())} WIB`;
+    };
+    updateClock();
+    setInterval(updateClock, 1000);
   }
 
   function startSpotlightAuto() {
