@@ -39,7 +39,6 @@
     <nav class="nav-container" aria-label="Navigasi Utama">
       <div class="nav-left">
         <a href="#profile" class="brand" aria-label="Avicenna Beranda">
-          <span class="brand-badge" aria-hidden="true">A</span>
           <span class="brand-text">Avicenna</span>
         </a>
 
@@ -89,17 +88,12 @@
           <span class="float-chip float-chip-right" aria-hidden="true">TCP/IP &amp; VLAN</span>
 
           <div class="hero-arch">
-            <!-- TODO: Simpan foto profil Anda di folder assets/profile.jpg -->
             <img
-              src="assets/profile.jpg"
+              src="assets/profile-hero.png"
               alt="Foto Profil Avicenna Harriz Pramana"
               class="hero-photo"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              onerror="this.src='assets/profile.jpg';"
             />
-            <div class="hero-photo-fallback" aria-label="Inisial Avicenna Harriz Pramana">
-              <span class="fallback-initials">AHP</span>
-              <span class="fallback-hint">Simpan foto di assets/profile.jpg</span>
-            </div>
             <div class="arch-fade" aria-hidden="true"></div>
           </div>
 
