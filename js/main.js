@@ -1,8 +1,6 @@
 (() => {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   // ---------- 1. Mobile Navigation ----------
   const menuToggle = document.getElementById("menu-toggle");
   const navLinks = document.getElementById("nav-links");
@@ -19,83 +17,250 @@
     });
   });
 
-  // ---------- 2. Scroll Spy & Reveal ----------
+  // ---------- 2. Hero Page-Load Number Counters ----------
+  function animateDecimal(el, target, duration = 900, delay = 0) {
+    setTimeout(() => {
+      const startTime = performance.now();
+      function tick(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = (target * eased).toFixed(2).replace(".", ",");
+        el.textContent = current;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  function animateInt(el, target, suffix = "", duration = 780, delay = 0) {
+    const start = target > 100 ? target - 20 : 0;
+    setTimeout(() => {
+      const startTime = performance.now();
+      function tick(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(start + (target - start) * eased);
+        el.textContent = `${val}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, delay);
+  }
+
+  const heroDecEl = document.querySelector("[data-hero-decimal]");
+  if (heroDecEl) {
+    animateDecimal(heroDecEl, parseFloat(heroDecEl.getAttribute("data-hero-decimal")), 950, 360);
+  }
+  const heroIntEl = document.querySelector("[data-hero-int]");
+  if (heroIntEl) {
+    animateInt(
+      heroIntEl,
+      parseInt(heroIntEl.getAttribute("data-hero-int"), 10),
+      heroIntEl.getAttribute("data-hero-suffix") || "",
+      800,
+      460
+    );
+  }
+
+  // ---------- 3. Scroll-Linked Hero Parallax & Stat Card Glide ----------
+  const heroWatermark = document.getElementById("hero-watermark");
+  const heroStatStack = document.getElementById("hero-stat-stack");
+  let scrollTicking = false;
+
+  function updateHeroScroll() {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset;
+    if (window.innerWidth > 960 && y < 780) {
+      const progress = Math.min(Math.max(y / 460, 0), 1);
+      if (heroWatermark) {
+        heroWatermark.style.transform = `translate3d(-50%, ${(-y * 0.15).toFixed(1)}px, 0)`;
+      }
+      if (heroStatStack) {
+        const dx = (-progress * 44).toFixed(1);
+        const dy = (progress * 112).toFixed(1);
+        heroStatStack.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      }
+    } else {
+      if (heroWatermark && y === 0) heroWatermark.style.transform = "translate3d(-50%, 0, 0)";
+      if (heroStatStack && window.innerWidth <= 960) heroStatStack.style.transform = "";
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateHeroScroll);
+      }
+    },
+    { passive: true }
+  );
+
+  // ---------- 4. Scroll Spy & Staggered Spring Pop-Up Reveal ----------
   const sections = document.querySelectorAll("main section[id]");
   const navItems = document.querySelectorAll(".nav-link");
 
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute("id");
-        navItems.forEach((item) => {
-          item.classList.toggle("active", item.getAttribute("href") === `#${id}`);
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navItems.forEach((item) => {
+            item.classList.toggle("active", item.getAttribute("href") === `#${id}`);
+          });
         });
-      });
-    },
-    { rootMargin: "-40% 0px -50% 0px" }
-  );
-
-  sections.forEach((sec) => sectionObserver.observe(sec));
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+    sections.forEach((sec) => sectionObserver.observe(sec));
+  }
 
   const revealEls = document.querySelectorAll(".reveal");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   } else {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         const visibleBatch = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.target.getBoundingClientRect().top - b.target.getBoundingClientRect().top);
+          .sort((a, b) => {
+            const ra = a.target.getBoundingClientRect();
+            const rb = b.target.getBoundingClientRect();
+            if (Math.abs(ra.top - rb.top) > 24) return ra.top - rb.top;
+            return ra.left - rb.left;
+          });
 
         visibleBatch.forEach((entry, index) => {
           observer.unobserve(entry.target);
           setTimeout(() => {
             entry.target.classList.add("is-visible");
-          }, index * 110);
+          }, index * 105);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   }
 
-  // ---------- 3. Scroll-Triggered Number Counters ----------
-  const countEls = document.querySelectorAll("[data-count-target]");
-  if (!reducedMotion && "IntersectionObserver" in window) {
+  // ---------- 5. Scroll-Triggered Bento Counters ----------
+  const countEls = document.querySelectorAll("[data-count-target], [data-decimal-target]");
+  if ("IntersectionObserver" in window) {
     const countObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const el = entry.target;
-          const target = parseInt(el.getAttribute("data-count-target"), 10);
-          const suffix = el.getAttribute("data-count-suffix") || "";
-          const start = target > 100 ? target - 18 : 0;
-          const duration = 650;
-          const startTime = performance.now();
-
-          function tick(now) {
-            const progress = Math.min((now - startTime) / duration, 1);
-            const val = Math.round(start + (target - start) * progress);
-            el.textContent = `${val}${suffix}`;
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-
-          requestAnimationFrame(tick);
           observer.unobserve(el);
+
+          if (el.hasAttribute("data-decimal-target")) {
+            animateDecimal(el, parseFloat(el.getAttribute("data-decimal-target")), 900, 80);
+          } else {
+            const target = parseInt(el.getAttribute("data-count-target"), 10);
+            const suffix = el.getAttribute("data-count-suffix") || "";
+            animateInt(el, target, suffix, 780, 80);
+          }
         });
       },
-      { threshold: 0.5 }
+      { threshold: 0.45 }
     );
     countEls.forEach((el) => countObserver.observe(el));
   }
 
-  // ---------- 4. Save / Print PDF ----------
+  // ---------- 6. Interactive Comparison Width & Theme Swap ----------
+  const compGrid = document.querySelector("[data-comp-grid]");
+  const compCards = compGrid ? compGrid.querySelectorAll("[data-comp-card]") : [];
+
+  if (compGrid && compCards.length === 2) {
+    function setActiveComp(side) {
+      compCards.forEach((card) => {
+        card.classList.toggle("is-active", card.getAttribute("data-comp-card") === side);
+      });
+    }
+
+    compCards.forEach((card) => {
+      const side = card.getAttribute("data-comp-card");
+      card.addEventListener("mouseenter", () => setActiveComp(side));
+      card.addEventListener("focusin", () => setActiveComp(side));
+    });
+
+    compGrid.addEventListener("mouseleave", () => setActiveComp("right"));
+  }
+
+  // ---------- 7. Spotlight Auto-Playing & Interactive Carousel ----------
+  const spotlightSlides = [
+    {
+      pill: "Career Objective",
+      quote:
+        "\u201CBerkomitmen membangun keahlian teknis yang solid di bidang Network Engineering dan Telekomunikasi melalui praktik laboratorium, sertifikasi industri, serta kerja tim yang komunikatif dan adaptif.\u201D",
+      title: "Avicenna Harriz Pramana",
+      sub: "D4 Telecommunication Engineering · Polines"
+    },
+    {
+      pill: "Network & Lab Practice",
+      quote:
+        "\u201CTerbiasa merancang topologi jaringan, mengonfigurasi routing, switching, dan VLAN, serta melakukan isolasi gangguan konektivitas secara terstruktur menggunakan perangkat simulasi dan monitoring.\u201D",
+      title: "Hands-On Practicum Focus",
+      sub: "CCNA ITN & SRWE · Routing, Switching & TCP/IP"
+    },
+    {
+      pill: "Character & Discipline",
+      quote:
+        "\u201CKeterlibatan aktif di ORMADA IMAKA dan latihan rutin di UKM Sports Karate membentuk kedisiplinan waktu, daya adaptasi cepat, dan komunikasi tim yang efektif.\u201D",
+      title: "Campus Organizations",
+      sub: "ORMADA IMAKA & UKM Sports Polines"
+    }
+  ];
+
+  const spotlightCarousel = document.getElementById("spotlight-carousel");
+  const spotlightLeft = spotlightCarousel?.querySelector(".spotlight-left");
+  const spPill = document.getElementById("spotlight-pill");
+  const spQuote = document.getElementById("spotlight-quote");
+  const spTitle = document.getElementById("spotlight-title");
+  const spSub = document.getElementById("spotlight-sub");
+  let spIndex = 0;
+  let spTimer = null;
+
+  function showSpotlightSlide(nextIdx) {
+    if (!spotlightLeft || !spPill || !spQuote || !spTitle || !spSub) return;
+    spIndex = (nextIdx + spotlightSlides.length) % spotlightSlides.length;
+    spotlightLeft.classList.add("is-switching");
+    setTimeout(() => {
+      const s = spotlightSlides[spIndex];
+      spPill.textContent = s.pill;
+      spQuote.textContent = s.quote;
+      spTitle.textContent = s.title;
+      spSub.textContent = s.sub;
+      spotlightLeft.classList.remove("is-switching");
+    }, 220);
+  }
+
+  function startSpotlightAuto() {
+    clearInterval(spTimer);
+    spTimer = setInterval(() => showSpotlightSlide(spIndex + 1), 5400);
+  }
+
+  if (spotlightCarousel) {
+    document.getElementById("spotlight-prev")?.addEventListener("click", () => {
+      showSpotlightSlide(spIndex - 1);
+      startSpotlightAuto();
+    });
+    document.getElementById("spotlight-next")?.addEventListener("click", () => {
+      showSpotlightSlide(spIndex + 1);
+      startSpotlightAuto();
+    });
+    spotlightCarousel.addEventListener("mouseenter", () => clearInterval(spTimer));
+    spotlightCarousel.addEventListener("mouseleave", startSpotlightAuto);
+    startSpotlightAuto();
+  }
+
+  // ---------- 8. Save / Print PDF ----------
   document.getElementById("print-cv-btn")?.addEventListener("click", () => {
     window.print();
   });
 
-  // ---------- 5. Project Filtering ----------
+  // ---------- 9. Project Filtering with Staggered Pop-Up ----------
   const filterBtns = document.querySelectorAll("[data-project-filter]");
   const projectCards = document.querySelectorAll(".showcase-card");
 
@@ -112,20 +277,20 @@
       projectCards.forEach((card) => {
         const match = filter === "all" || card.getAttribute("data-project-category") === filter;
         card.classList.toggle("is-hidden", !match);
-        if (match && !reducedMotion) {
+        if (match) {
           card.classList.remove("is-visible");
-          setTimeout(() => card.classList.add("is-visible"), visibleIdx * 90);
+          const delay = visibleIdx * 95;
+          setTimeout(() => card.classList.add("is-visible"), delay + 20);
           visibleIdx += 1;
         }
       });
     });
   });
 
-  // ---------- 6. FAQ Accordion ----------
+  // ---------- 10. Smooth Height FAQ Accordion ----------
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach((item) => {
     const trigger = item.querySelector(".faq-trigger");
-    const panel = item.querySelector(".faq-panel");
     const icon = item.querySelector(".faq-icon");
 
     trigger?.addEventListener("click", () => {
@@ -134,8 +299,6 @@
       faqItems.forEach((other) => {
         other.classList.remove("is-open");
         other.querySelector(".faq-trigger")?.setAttribute("aria-expanded", "false");
-        const p = other.querySelector(".faq-panel");
-        if (p) p.hidden = true;
         const ic = other.querySelector(".faq-icon");
         if (ic) ic.textContent = "+";
       });
@@ -143,13 +306,12 @@
       if (!currentlyOpen) {
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
-        if (panel) panel.hidden = false;
-        if (icon) icon.textContent = "−";
+        if (icon) icon.textContent = "\u2212";
       }
     });
   });
 
-  // ---------- 7. Detail Modal (Projects & Certificates) ----------
+  // ---------- 11. Detail Modal (Projects & Certificates) ----------
   const detailMap = {
     "vlan-routing": {
       tag: "Praktikum Jaringan",
@@ -193,7 +355,7 @@
         "Website identitas digital modern bertema Light Crimson dengan tata letak editorial & bento yang dibangun menggunakan HTML5, CSS3, dan JavaScript.",
       points: [
         "Menyajikan seluruh bagian identitas profesional secara responsif di desktop maupun smartphone.",
-        "Dilengkapi filter proyek, FAQ akordeon, modal detail materi, cetak PDF, dan kalkulator subnetting IPv4."
+        "Dilengkapi animasi pop-up & scroll interaktif, filter proyek, FAQ akordeon, modal detail materi, cetak PDF, dan kalkulator subnetting IPv4."
       ],
       tags: ["HTML5", "CSS3", "JavaScript", "Vercel"]
     },
@@ -284,7 +446,7 @@
 
   document.getElementById("close-modal-btn")?.addEventListener("click", () => closeModal(detailModal));
 
-  // ---------- 8. IPv4 Subnet Calculator ----------
+  // ---------- 12. IPv4 Subnet Calculator ----------
   const subnetModal = document.getElementById("subnet-modal");
   const ipInput = document.getElementById("ip-input");
   const cidrInput = document.getElementById("cidr-input");
@@ -368,7 +530,7 @@
     }
   });
 
-  // ---------- 9. Copy Email & Contact Form ----------
+  // ---------- 13. Copy Email & Contact Form ----------
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
 
@@ -412,7 +574,7 @@
     showToast("Draft email siap dikirim");
   });
 
-  // ---------- 10. Footer Year ----------
+  // ---------- 14. Footer Year ----------
   const yearEl = document.getElementById("current-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
