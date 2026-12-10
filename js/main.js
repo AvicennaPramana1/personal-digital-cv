@@ -406,12 +406,12 @@
     },
     "digital-cv": {
       tag: "Web Development",
-      title: "Personal Digital CV & IPv4 Subnet Lab",
+      title: "Personal Digital CV — Digital Identity",
       summary:
         "Website identitas digital modern bertema Light Crimson dengan tata letak editorial & bento yang dibangun menggunakan HTML5, CSS3, dan JavaScript.",
       points: [
         "Menyajikan seluruh bagian identitas profesional secara responsif di desktop maupun smartphone.",
-        "Dilengkapi animasi pop-up & scroll interaktif, filter proyek, FAQ akordeon, modal detail materi, cetak PDF, dan kalkulator subnetting IPv4."
+        "Dilengkapi animasi pop-up & scroll interaktif, filter proyek, modal detail materi, unduhan CV PDF, dan floating bottom navigation bar di perangkat mobile."
       ],
       tags: ["HTML5", "CSS3", "JavaScript", "Vercel"]
     },
@@ -502,87 +502,13 @@
 
   document.getElementById("close-modal-btn")?.addEventListener("click", () => closeModal(detailModal));
 
-  // ---------- 12. IPv4 Subnet Calculator ----------
-  const subnetModal = document.getElementById("subnet-modal");
-  const ipInput = document.getElementById("ip-input");
-  const cidrInput = document.getElementById("cidr-input");
-  const subnetError = document.getElementById("subnet-error");
-
-  function intToIp(num) {
-    return [
-      (num >>> 24) & 255,
-      (num >>> 16) & 255,
-      (num >>> 8) & 255,
-      num & 255
-    ].join(".");
-  }
-
-  function calculateSubnet() {
-    if (!ipInput || !cidrInput) return;
-    const rawIp = ipInput.value.trim();
-    const cidr = Number.parseInt(cidrInput.value, 10);
-    const octets = rawIp.split(".");
-
-    const validOctets =
-      octets.length === 4 &&
-      octets.every((o) => /^\d+$/.test(o) && Number(o) >= 0 && Number(o) <= 255);
-
-    if (!validOctets || Number.isNaN(cidr) || cidr < 1 || cidr > 32) {
-      subnetError.textContent = "Masukkan alamat IPv4 yang valid (contoh: 192.168.10.25) dan prefix /1 - /32.";
-      return;
-    }
-
-    subnetError.textContent = "";
-    const ipInt =
-      ((Number(octets[0]) << 24) |
-        (Number(octets[1]) << 16) |
-        (Number(octets[2]) << 8) |
-        Number(octets[3])) >>> 0;
-
-    const maskInt = (0xffffffff << (32 - cidr)) >>> 0;
-    const networkInt = (ipInt & maskInt) >>> 0;
-    const broadcastInt = (networkInt | (~maskInt >>> 0)) >>> 0;
-
-    let hostRange = "-";
-    let usableHosts = 0;
-
-    if (cidr === 32) {
-      hostRange = intToIp(networkInt);
-      usableHosts = 1;
-    } else if (cidr === 31) {
-      hostRange = `${intToIp(networkInt)} - ${intToIp(broadcastInt)} (Point-to-Point)`;
-      usableHosts = 2;
-    } else {
-      hostRange = `${intToIp((networkInt + 1) >>> 0)} - ${intToIp((broadcastInt - 1) >>> 0)}`;
-      usableHosts = Math.pow(2, 32 - cidr) - 2;
-    }
-
-    document.getElementById("res-network").textContent = intToIp(networkInt);
-    document.getElementById("res-broadcast").textContent = intToIp(broadcastInt);
-    document.getElementById("res-mask").textContent = intToIp(maskInt);
-    document.getElementById("res-range").textContent = hostRange;
-    document.getElementById("res-hosts").textContent = usableHosts.toLocaleString("id-ID");
-  }
-
-  document.getElementById("open-subnet-btn")?.addEventListener("click", () => {
-    calculateSubnet();
-    openModal(subnetModal);
-  });
-  document.getElementById("close-subnet-btn")?.addEventListener("click", () => closeModal(subnetModal));
-  ipInput?.addEventListener("input", calculateSubnet);
-  cidrInput?.addEventListener("input", calculateSubnet);
-
-  [detailModal, subnetModal].forEach((modal) => {
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal(modal);
-    });
+  detailModal?.addEventListener("click", (e) => {
+    if (e.target === detailModal) closeModal(detailModal);
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      [detailModal, subnetModal].forEach((m) => {
-        if (m && !m.hidden) closeModal(m);
-      });
+    if (e.key === "Escape" && detailModal && !detailModal.hidden) {
+      closeModal(detailModal);
     }
   });
 
