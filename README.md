@@ -11,13 +11,16 @@ Website **Personal Digital CV** modern bergaya editorial & bento (*Light Crimson
 Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang (**IPK 3,55 / 4,00**) yang berfokus pada jaringan komputer, *routing & switching*, komunikasi data, serta infrastruktur telekomunikasi.
 
 ### Bagian Konten Wajib
-1. **Personal Profile** — Hero bergaya editorial dengan bingkai *arch* Merah Crimson, ringkasan profil, tombol simpan PDF, dan slot foto profil (`assets/profile.jpg`).
-2. **About Me** — Pernyataan profil, ringkasan minat & tujuan karier, serta bento grid statistik (IPK `3,55`, `2+` modul CCNA, mahasiswa aktif `2023+`).
+1. **Personal Profile** — Hero bergaya editorial dengan watermark *NETWORK*, foto profil transparan (`assets/profile-hero.png`), kartu statistik (`IPK 3,55` & `3` sertifikasi Cisco CCNA), serta tombol lihat/unduh CV PDF (`assets/CV-Avicenna-Harriz-Pramana.pdf`).
+2. **About Me** — Pernyataan profil, kartu lokasi interaktif (*Semarang & Karanganyar* + jam WIB real-time), serta bento grid statistik (`6+` tahun menekuni jaringan sejak SMK TKJ, `3` modul sertifikasi Cisco CCNA, mahasiswa aktif `2023+`).
 3. **Projects** — Kartu showcase bernomor (`01`–`04`) untuk proyek praktikum jaringan, telekomunikasi, dan web lengkap dengan filter kategori dan modal detail.
 4. **Skills** — Bento grid berlatar *Deep Crimson* menampilkan *Hard Skills* (Computer Networking, Topology & Monitoring, Telecom & Office Tools, Practical Lab Stack) dan *Soft Skills*.
-5. **Education & Experience** — Perbandingan 2 kolom untuk riwayat pendidikan (Politeknik Negeri Semarang & SMK Telekomunikasi Tunas Harapan) serta pengalaman organisasi (ORMADA IMAKA & UKM Sports Karate).
-6. **Quick Overview (FAQ Accordion)** — Ringkasan tanya jawab interaktif mengenai latar belakang teknis, sertifikasi, dan kesiapan magang.
-7. **Certificates** — Grid 3 kartu sertifikat & fondasi pembelajaran (Cisco CCNA ITN, CCNA SRWE, dan Praktikum Lab Polines).
+5. **Education** — Riwayat pendidikan tinggi D4 Teknik Telekomunikasi Politeknik Negeri Semarang (`IPK 3,55 / 4,00`) serta SMK Telekomunikasi Tunas Harapan (TKJ).
+6. **Experience** — Pengalaman organisasi mahasiswa daerah (ORMADA IMAKA) dan unit kegiatan mahasiswa (UKM Sports — Divisi Karate) dengan kartu interaktif.
+7. **Certificates** — Grid 3 sertifikasi resmi **Cisco Networking Academy**:
+   - *CCNA: Introduction to Networks (ITN)*
+   - *CCNA: Switching, Routing, and Wireless Essentials (SRWE)*
+   - *CCNA: Enterprise Networking, Security, and Automation (ENSA)*
 8. **Contact & Footer** — Informasi kontak profesional aman untuk publik (`avicennabramana@gmail.com`), tombol salin email, form pesan cepat, dan footer 4 tile navigasi.
 
 ### Fitur Interaktif & Tipografi
@@ -45,13 +48,17 @@ Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasisw
 ```text
 personal-digital-cv/
 ├── assets/
-│   └── profile.jpg        # (Opsional) Letakkan foto profil formal Anda di sini
+│   ├── CV-Avicenna-Harriz-Pramana.pdf  # Dokumen CV PDF resmi (3 sertifikasi CCNA)
+│   ├── profile-hero.png                # Foto profil transparan pada bagian Hero
+│   ├── cert-itn.svg                    # Ilustrasi kartu CCNA: ITN
+│   ├── cert-srwe.svg                   # Ilustrasi kartu CCNA: SRWE
+│   └── cert-polines.jpg                # Ilustrasi kartu CCNA: ENSA
 ├── css/
-│   └── style.css          # Styling editorial & bento crimson, tipografi Inter Display
+│   └── style.css                       # Styling editorial & bento crimson, tipografi Inter Display
 ├── js/
-│   └── main.js            # Interaktivitas filter, animasi scroll, counter, modal, & mobile nav
-├── index.html             # Halaman utama Personal Digital CV
-└── README.md              # Dokumentasi proyek
+│   └── main.js                         # Interaktivitas filter, animasi scroll, counter, modal, & mobile nav
+├── index.html                          # Halaman utama Personal Digital CV
+└── README.md                           # Dokumentasi proyek
 ```
 
 ---
