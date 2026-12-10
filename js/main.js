@@ -97,9 +97,41 @@
     { passive: true }
   );
 
-  // ---------- 4. Scroll Spy & Staggered Spring Pop-Up Reveal ----------
+  // ---------- 4. Scroll Spy (Top Nav + Floating Mobile Bottom Bar) & Staggered Reveal ----------
   const sections = document.querySelectorAll("main section[id]");
   const navItems = document.querySelectorAll(".nav-link");
+  const mobileBottomNav = document.getElementById("mobile-bottom-nav");
+  const mnavItems = mobileBottomNav ? mobileBottomNav.querySelectorAll(".mnav-item") : [];
+  const sectionToMnavIdx = {
+    profile: 0,
+    about: 1,
+    projects: 2,
+    skills: 3,
+    certificates: 3,
+    contact: 4
+  };
+  let mnavTapLock = false;
+  let mnavLockTimer = null;
+
+  function setMobileNavActive(idx) {
+    if (!mobileBottomNav) return;
+    mobileBottomNav.style.setProperty("--mnav-idx", String(idx));
+    mnavItems.forEach((item) => {
+      item.classList.toggle("active", Number(item.getAttribute("data-mnav-idx")) === idx);
+    });
+  }
+
+  mnavItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const idx = Number(item.getAttribute("data-mnav-idx"));
+      mnavTapLock = true;
+      setMobileNavActive(idx);
+      clearTimeout(mnavLockTimer);
+      mnavLockTimer = setTimeout(() => {
+        mnavTapLock = false;
+      }, 750);
+    });
+  });
 
   if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver(
@@ -110,9 +142,12 @@
           navItems.forEach((item) => {
             item.classList.toggle("active", item.getAttribute("href") === `#${id}`);
           });
+          if (!mnavTapLock && id in sectionToMnavIdx) {
+            setMobileNavActive(sectionToMnavIdx[id]);
+          }
         });
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      { rootMargin: "-35% 0px -50% 0px" }
     );
     sections.forEach((sec) => sectionObserver.observe(sec));
   }
