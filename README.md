@@ -17,10 +17,10 @@ Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasisw
 4. **Skills** — Bento grid berlatar *Deep Crimson* menampilkan *Hard Skills* (Computer Networking, Topology & Monitoring, Telecom & Office Tools, Practical Lab Stack) dan *Soft Skills*.
 5. **Education** — Riwayat pendidikan tinggi D4 Teknik Telekomunikasi Politeknik Negeri Semarang (`IPK 3,55 / 4,00`) serta SMK Telekomunikasi Tunas Harapan (TKJ).
 6. **Experience** — Pengalaman organisasi mahasiswa daerah (ORMADA IMAKA) dan unit kegiatan mahasiswa (UKM Sports — Divisi Karate) dengan kartu interaktif.
-7. **Certificates** — Grid 3 sertifikasi resmi **Cisco Networking Academy**:
-   - *CCNA: Introduction to Networks (ITN)*
-   - *CCNA: Switching, Routing, and Wireless Essentials (SRWE)*
-   - *CCNA: Enterprise Networking, Security, and Automation (ENSA)*
+7. **Certificates** — Grid 3 pratinjau sertifikat resmi **Cisco Networking Academy** (lengkap dengan modal pembesar sertifikat):
+   - *CCNA: Introduction to Networks* (`19 Dec 2024`)
+   - *CCNA: Switching, Routing, and Wireless Essentials* (`26 Jun 2025`)
+   - *CCNA: Enterprise Networking, Security, and Automation* (`24 Feb 2026`)
 8. **Contact & Footer** — Informasi kontak profesional aman untuk publik (`avicennabramana@gmail.com`), tombol salin email, form pesan cepat, dan footer 4 tile navigasi.
 
 ### Fitur Interaktif & Tipografi
@@ -50,9 +50,9 @@ personal-digital-cv/
 ├── assets/
 │   ├── CV-Avicenna-Harriz-Pramana.pdf  # Dokumen CV PDF resmi (3 sertifikasi CCNA)
 │   ├── profile-hero.png                # Foto profil transparan pada bagian Hero
-│   ├── cert-itn.svg                    # Ilustrasi kartu CCNA: ITN
-│   ├── cert-srwe.svg                   # Ilustrasi kartu CCNA: SRWE
-│   └── cert-polines.jpg                # Ilustrasi kartu CCNA: ENSA
+│   ├── cert-ccna-itn.png               # Sertifikat resmi CCNA: Introduction to Networks
+│   ├── cert-ccna-srwe.png              # Sertifikat resmi CCNA: Switching, Routing, and Wireless Essentials
+│   └── cert-ccna-ensa.png              # Sertifikat resmi CCNA: Enterprise Networking, Security, and Automation
 ├── css/
 │   └── style.css                       # Styling editorial & bento crimson, tipografi Inter Display
 ├── js/
