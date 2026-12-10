@@ -416,34 +416,37 @@
       tags: ["HTML5", "CSS3", "JavaScript", "Vercel"]
     },
     "ccna-itn": {
-      tag: "Cisco Networking Academy",
+      tag: "Cisco Networking Academy · 19 Dec 2024",
       title: "CCNA: Introduction to Networks",
+      image: "assets/cert-ccna-itn.png",
       summary:
-        "Sertifikasi kompetensi dasar jaringan komputer yang memvalidasi pemahaman protokol komunikasi data dan konfigurasi dasar perangkat.",
+        "Sertifikasi resmi Cisco Networking Academy melalui Politeknik Negeri Semarang (Instructor: Catur Budi Waluyo) yang memvalidasi penguasaan protokol komunikasi data dan konfigurasi dasar perangkat jaringan.",
       points: [
         "Memahami arsitektur jaringan, model OSI & TCP/IP, serta proses enkapsulasi data.",
         "Menguasai pengalamatan IPv4, subnetting, serta pengenalan IPv6.",
         "Melakukan konfigurasi dasar switch dan router Cisco IOS."
       ],
-      tags: ["OSI & TCP/IP", "IPv4/IPv6", "Subnetting", "Cisco IOS"]
+      tags: ["OSI & TCP/IP", "IPv4/IPv6", "Subnetting", "Cisco IOS", "Polines"]
     },
     "ccna-srwe": {
-      tag: "Cisco Networking Academy",
+      tag: "Cisco Networking Academy · 26 Jun 2025",
       title: "CCNA: Switching, Routing, and Wireless Essentials",
+      image: "assets/cert-ccna-srwe.png",
       summary:
-        "Sertifikasi tingkat lanjutan yang berfokus pada konfigurasi switching, keamanan LAN dasar, wireless LAN, dan routing.",
+        "Sertifikasi resmi modul kedua CCNA melalui Politeknik Negeri Semarang (Instructor: Ari Sriyanto Nugroho) yang berfokus pada konfigurasi switching, keamanan LAN dasar, wireless LAN, dan routing.",
       points: [
         "Konfigurasi VLAN, Inter-VLAN Routing, Spanning Tree Protocol (STP), dan EtherChannel.",
         "Implementasi DHCPv4/v6, FHRP, dan keamanan dasar port switch.",
         "Konfigurasi dasar Wireless LAN (WLAN) dan static/default routing."
       ],
-      tags: ["VLAN", "STP", "EtherChannel", "Port Security", "Static Routing"]
+      tags: ["VLAN", "STP", "EtherChannel", "Port Security", "WLAN", "Polines"]
     },
     "ccna-ensa": {
       tag: "Cisco Networking Academy · 24 Feb 2026",
       title: "CCNA: Enterprise Networking, Security, and Automation",
+      image: "assets/cert-ccna-ensa.png",
       summary:
-        "Sertifikasi modul ketiga CCNA melalui program Cisco Networking Academy di Politeknik Negeri Semarang yang berfokus pada arsitektur jaringan skala enterprise, keamanan, dan otomasi jaringan.",
+        "Sertifikasi resmi modul ketiga CCNA melalui Politeknik Negeri Semarang (Instructor: Catur Budi Waluyo) yang berfokus pada arsitektur jaringan skala enterprise, keamanan, dan otomasi jaringan.",
       points: [
         "Konfigurasi dan troubleshooting Single-Area OSPFv2 pada jaringan skala enterprise.",
         "Implementasi Access Control Lists (ACL), NAT, serta konsep keamanan jaringan dan WAN/VPN.",
@@ -454,8 +457,12 @@
   };
 
   const detailModal = document.getElementById("detail-modal");
+  const modalDialog = document.getElementById("modal-dialog");
   const modalTag = document.getElementById("modal-tag");
   const modalTitle = document.getElementById("modal-title");
+  const modalCertFrame = document.getElementById("modal-cert-frame");
+  const modalCertImg = document.getElementById("modal-cert-img");
+  const modalCertFull = document.getElementById("modal-cert-full");
   const modalSummary = document.getElementById("modal-summary");
   const modalPoints = document.getElementById("modal-points");
   const modalTags = document.getElementById("modal-tags");
@@ -479,6 +486,20 @@
     modalTag.textContent = item.tag;
     modalTitle.textContent = item.title;
     modalSummary.textContent = item.summary;
+
+    if (modalCertFrame && modalCertImg && modalCertFull) {
+      if (item.image) {
+        modalCertImg.src = item.image;
+        modalCertImg.alt = `Sertifikat ${item.title} — Avicenna Harriz Pramana`;
+        modalCertFull.href = item.image;
+        modalCertFrame.hidden = false;
+        modalDialog?.classList.add("is-cert-modal");
+      } else {
+        modalCertFrame.hidden = true;
+        modalCertImg.removeAttribute("src");
+        modalDialog?.classList.remove("is-cert-modal");
+      }
+    }
 
     modalPoints.replaceChildren(
       ...item.points.map((pt) => {
