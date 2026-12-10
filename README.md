@@ -22,10 +22,10 @@ Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasisw
 
 ### Fitur Interaktif & Tipografi
 - **Tipografi Inter Display & Inter** — Mengadopsi hierarki tipografi modern (*tight tracking* pada heading display dan OpenType features).
-- **Animasi Tombol & Scroll Reveal** — Efek geser teks vertikal pada tombol CTA, animasi penghitung angka saat di-scroll, serta FAQ akordeon.
+- **Animasi Tombol & Scroll Reveal** — Efek geser teks vertikal pada tombol CTA, animasi penghitung angka, serta kemunculan kartu bertahap (*spring pop-up*).
 - **Filter Kategori Projects & Detail Modal** — Menyaring proyek dan menampilkan rincian teknis maupun cakupan sertifikasi CCNA.
-- **Kalkulator Subnetting IPv4** — Menghitung Network Address, Broadcast, Subnet Mask, dan rentang host valid secara langsung.
-- **Simpan / Cetak PDF** — Mendukung `@media print` untuk hasil cetak CV yang bersih.
+- **Floating Mobile Bottom Navigation Bar** — Navigasi kapsul *dark glass* melayang di perangkat smartphone untuk berpindah bagian secara instan.
+- **Lihat / Unduh CV PDF** — Tautan langsung ke dokumen PDF CV resmi yang aman untuk publik.
 
 ---
 
@@ -33,7 +33,7 @@ Website ini menampilkan profil profesional **Avicenna Harriz Pramana**, mahasisw
 
 - **HTML5** — Struktur semantik, atribut aksesibilitas (ARIA), dan metadata SEO dasar.
 - **CSS3** — CSS Grid Bento, Flexbox, Custom Properties, transisi halus, dan `@media print`.
-- **JavaScript (Vanilla ES6+)** — IntersectionObserver, animasi counter, FAQ akordeon, bitwise IPv4 subnetting, manajemen modal, dan Web Clipboard API.
+- **JavaScript (Vanilla ES6+)** — IntersectionObserver, animasi counter, scroll-spy, manajemen modal, jam WIB real-time, dan Web Clipboard API.
 - **Font** — `Inter Display` & `Inter` (rsms.me & Google Fonts).
 - **Platform AI Coding** — Google Antigravity.
 - **Hosting & Version Control** — GitHub (Public) & Vercel.
@@ -49,7 +49,7 @@ personal-digital-cv/
 ├── css/
 │   └── style.css          # Styling editorial & bento crimson, tipografi Inter Display
 ├── js/
-│   └── main.js            # Interaktivitas filter, akordeon FAQ, counter, modal, & subnet tool
+│   └── main.js            # Interaktivitas filter, animasi scroll, counter, modal, & mobile nav
 ├── index.html             # Halaman utama Personal Digital CV
 └── README.md              # Dokumentasi proyek
 ```

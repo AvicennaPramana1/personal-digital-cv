@@ -274,9 +274,6 @@
               <button type="button" class="filter-pill" data-project-filter="telecom" role="tab" aria-selected="false">Telekomunikasi</button>
               <button type="button" class="filter-pill" data-project-filter="web" role="tab" aria-selected="false">Web</button>
             </div>
-            <button type="button" class="btn-outline-pill" id="open-subnet-btn">
-              Kalkulator Subnet IPv4
-            </button>
           </div>
         </div>
 
@@ -379,7 +376,7 @@
 
           <article class="showcase-card reveal" data-project-category="web">
             <div class="showcase-top">
-              <h3>Personal Digital CV &amp; IPv4 Subnet Lab</h3>
+              <h3>Personal Digital CV — Digital Identity</h3>
               <div class="showcase-top-right">
                 <span class="showcase-peek" aria-hidden="true">&#128064;</span>
                 <span class="showcase-num">04</span>
@@ -388,7 +385,7 @@
             <div class="showcase-bottom">
               <div class="showcase-text">
                 <p>
-                  Website identitas digital responsif berbasis HTML5, CSS3, dan JavaScript yang terintegrasi dengan utilitas kalkulator subnetting IPv4 interaktif.
+                  Website identitas digital responsif bergaya editorial &amp; bento berbasis HTML5, CSS3, dan JavaScript modern yang dibangun menggunakan metode Vibe Coding.
                 </p>
                 <div class="showcase-actions">
                   <button type="button" class="pill-cta pill-cta-sm" data-open-detail="digital-cv">
@@ -775,38 +772,6 @@
       <p id="modal-summary"></p>
       <ul id="modal-points" class="modal-list"></ul>
       <div id="modal-tags" class="showcase-tags"></div>
-    </div>
-  </div>
-
-  <!-- IPv4 Subnet Calculator Modal -->
-  <div class="modal-backdrop" id="subnet-modal" hidden aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="subnet-title">
-      <div class="modal-head">
-        <span class="kicker-sparkle">Utilitas Jaringan</span>
-        <button type="button" class="close-btn" id="close-subnet-btn" aria-label="Tutup kalkulator">&times;</button>
-      </div>
-      <h3 id="subnet-title">Kalkulator Subnetting IPv4</h3>
-      <p>Hitung cepat Network Address, Broadcast, Subnet Mask, dan rentang host valid.</p>
-
-      <div class="subnet-inputs">
-        <div class="form-group">
-          <label for="ip-input">Alamat IPv4</label>
-          <input type="text" id="ip-input" value="192.168.10.25" placeholder="192.168.1.10" />
-        </div>
-        <div class="form-group">
-          <label for="cidr-input">Prefix (/CIDR)</label>
-          <input type="number" id="cidr-input" min="1" max="32" value="24" />
-        </div>
-      </div>
-
-      <div class="subnet-results">
-        <div><span>Network Address</span> <strong id="res-network">192.168.10.0</strong></div>
-        <div><span>Broadcast Address</span> <strong id="res-broadcast">192.168.10.255</strong></div>
-        <div><span>Subnet Mask</span> <strong id="res-mask">255.255.255.0</strong></div>
-        <div><span>Rentang Host Valid</span> <strong id="res-range">192.168.10.1 - 192.168.10.254</strong></div>
-        <div><span>Jumlah Host Valid</span> <strong id="res-hosts" class="accent">254</strong></div>
-      </div>
-      <p class="form-feedback" id="subnet-error"></p>
     </div>
   </div>
 
