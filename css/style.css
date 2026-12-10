@@ -2087,6 +2087,68 @@ button, input, textarea {
   transform: scale(1.06);
 }
 
+/* Official Certificate Preview Framing */
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.05rem 1.2rem;
+}
+
+.article-cover.cert-cover {
+  height: auto;
+  aspect-ratio: 2400 / 1626;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  margin-bottom: 0.9rem;
+}
+
+.article-cover.cert-cover img {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.cert-card:hover .article-cover.cert-cover img {
+  transform: scale(1.025);
+}
+
+.cert-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.cert-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+}
+
+.cert-date-text {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.cert-card-title {
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
 .cover-badge {
   position: absolute;
   top: 0.75rem;
@@ -2390,6 +2452,45 @@ button, input, textarea {
   padding: 1.75rem;
   box-shadow: var(--shadow-float);
   animation: modalPop 340ms var(--spring) both;
+}
+
+.modal-dialog.is-cert-modal {
+  width: min(680px, 100%);
+}
+
+.modal-cert-frame {
+  margin: 0.85rem 0 1.05rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.65rem;
+}
+
+.modal-cert-frame[hidden] {
+  display: none;
+}
+
+.modal-cert-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+
+.modal-cert-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--crimson);
+}
+
+.modal-cert-open:hover {
+  text-decoration: underline;
 }
 
 @keyframes backdropFade {
