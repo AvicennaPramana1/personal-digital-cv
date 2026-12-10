@@ -438,6 +438,18 @@
         "Konfigurasi dasar Wireless LAN (WLAN) dan static/default routing."
       ],
       tags: ["VLAN", "STP", "EtherChannel", "Port Security", "Static Routing"]
+    },
+    "ccna-ensa": {
+      tag: "Cisco Networking Academy · 24 Feb 2026",
+      title: "CCNA: Enterprise Networking, Security, and Automation",
+      summary:
+        "Sertifikasi modul ketiga CCNA melalui program Cisco Networking Academy di Politeknik Negeri Semarang yang berfokus pada arsitektur jaringan skala enterprise, keamanan, dan otomasi jaringan.",
+      points: [
+        "Konfigurasi dan troubleshooting Single-Area OSPFv2 pada jaringan skala enterprise.",
+        "Implementasi Access Control Lists (ACL), NAT, serta konsep keamanan jaringan dan WAN/VPN.",
+        "Pemahaman QoS, manajemen jaringan, virtualisasi, dan konsep dasar Network Automation (SDN & API)."
+      ],
+      tags: ["OSPFv2", "ACL & NAT", "Enterprise Security", "Network Automation", "Polines"]
     }
   };
 
